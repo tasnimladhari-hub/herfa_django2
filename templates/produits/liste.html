@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Produits — HERFA{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="page-title mb-0"><i class="bi bi-box-seam me-2"></i>Produits artisanaux</h2>
+  <a href="{% url 'ajouter_produit' %}" class="btn btn-herfa"><i class="bi bi-plus-circle me-2"></i>Ajouter</a>
+</div>
+<div class="card card-herfa mb-4">
+  <div class="card-body">
+    <form method="get" class="row g-2">
+      <div class="col-md-6">
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="text" name="q" class="form-control" placeholder="Rechercher..." value="{{ q }}">
+        </div>
+      </div>
+      <div class="col-md-4">
+        <select name="cat" class="form-select">
+          <option value="">Toutes catégories</option>
+          {% for val,label in categories %}<option value="{{ val }}" {% if val == cat %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2"><button type="submit" class="btn btn-herfa w-100">Filtrer</button></div>
+    </form>
+  </div>
+</div>
+<div class="row g-4">
+  {% for p in produits %}
+  <div class="col-md-4 col-lg-3">
+    <div class="card card-herfa h-100">
+      {% if p.image %}
+      <img src="{{ p.image.url }}" class="card-img-top" style="height:180px;object-fit:cover;border-radius:12px 12px 0 0" alt="{{ p.nom }}">
+      {% else %}
+      <div class="d-flex align-items-center justify-content-center bg-light" style="height:140px;border-radius:12px 12px 0 0">
+        <i class="bi bi-image text-muted" style="font-size:3rem"></i>
+      </div>
+      {% endif %}
+      <div class="card-body">
+        <span class="badge bg-secondary mb-1">{{ p.get_categorie_display }}</span>
+        <h6 class="fw-bold mt-1">{{ p.nom }}</h6>
+        <div class="fw-bold text-warning fs-5">{{ p.prix }} TND</div>
+        {% if p.is_stock_low %}
+        <span class="badge bg-danger mt-1"><i class="bi bi-exclamation-triangle me-1"></i>Stock: {{ p.stock_actuel }}</span>
+        {% else %}
+        <span class="badge bg-success mt-1">Stock: {{ p.stock_actuel }}</span>
+        {% endif %}
+      </div>
+      <div class="card-footer bg-white border-0 d-flex gap-1">
+        <a href="{% url 'detail_produit' p.pk %}" class="btn btn-sm btn-outline-secondary flex-fill"><i class="bi bi-eye"></i></a>
+        <a href="{% url 'modifier_produit' p.pk %}" class="btn btn-sm btn-outline-warning flex-fill"><i class="bi bi-pencil"></i></a>
+        <a href="{% url 'supprimer_produit' p.pk %}" class="btn btn-sm btn-outline-danger flex-fill"><i class="bi bi-trash"></i></a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12 text-center py-5 text-muted">
+    <i class="bi bi-box-seam" style="font-size:3rem"></i>
+    <p class="mt-2">Aucun produit trouvé</p>
+    <a href="{% url 'ajouter_produit' %}" class="btn btn-herfa mt-2">Ajouter le premier produit</a>
+  </div>
+  {% endfor %}
+</div>
+{% if produits.has_other_pages %}
+<nav class="mt-4"><ul class="pagination justify-content-center">
+  {% if produits.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ produits.previous_page_number }}&q={{ q }}&cat={{ cat }}">«</a></li>{% endif %}
+  {% for num in produits.paginator.page_range %}<li class="page-item {% if produits.number == num %}active{% endif %}"><a class="page-link" href="?page={{ num }}&q={{ q }}&cat={{ cat }}">{{ num }}</a></li>{% endfor %}
+  {% if produits.has_next %}<li class="page-item"><a class="page-link" href="?page={{ produits.next_page_number }}&q={{ q }}&cat={{ cat }}">»</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% endblock %}

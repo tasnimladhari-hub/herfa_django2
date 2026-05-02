@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Vente #{{ vente.pk }} — HERFA{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <h2 class="page-title">Vente #{{ vente.pk }}</h2>
+  <div class="d-flex gap-2">
+    <a href="{% url 'modifier_vente' vente.pk %}" class="btn btn-outline-warning btn-sm"><i class="bi bi-pencil me-1"></i>Modifier</a>
+    <a href="{% url 'supprimer_vente' vente.pk %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash me-1"></i>Supprimer</a>
+    <a href="{% url 'liste_ventes' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Retour</a>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card card-herfa">
+      <div class="card-body">
+        <h6 class="fw-bold text-muted mb-3">Informations</h6>
+        <p><i class="bi bi-calendar me-2 text-warning"></i>{{ vente.date_vente|date:"d/m/Y H:i" }}</p>
+        <p><i class="bi bi-person me-2 text-warning"></i>
+          {% if vente.client %}<a href="{% url 'detail_client' vente.client.pk %}">{{ vente.client }}</a>{% else %}Client anonyme{% endif %}
+        </p>
+        {% if vente.note %}<p class="text-muted small"><i class="bi bi-chat-left-text me-2"></i>{{ vente.note }}</p>{% endif %}
+        <div class="fs-3 fw-bold text-warning mt-3">{{ vente.total }} TND</div>
+        <div class="text-muted small">Total de la vente</div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card card-herfa">
+      <div class="card-header bg-white fw-bold"><i class="bi bi-list-ul me-2"></i>Articles achetés</div>
+      <div class="card-body p-0">
+        <table class="table mb-0">
+          <thead class="table-herfa"><tr><th>Produit</th><th>Prix unitaire</th><th>Quantité</th><th>Sous-total</th></tr></thead>
+          <tbody>
+            {% for l in vente.lignes.all %}
+            <tr>
+              <td class="fw-semibold">{{ l.produit.nom }}</td>
+              <td>{{ l.prix_unitaire }} TND</td>
+              <td>{{ l.quantite }}</td>
+              <td class="fw-bold text-warning">{{ l.sous_total }} TND</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+          <tfoot>
+            <tr class="table-light"><td colspan="3" class="fw-bold text-end">Total</td><td class="fw-bold text-warning fs-5">{{ vente.total }} TND</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

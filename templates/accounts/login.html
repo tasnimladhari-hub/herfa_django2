@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HERFA — Connexion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+  {% load static %}<link rel="stylesheet" href="{% static 'css/herfa.css' %}">
+</head>
+<body style="background:linear-gradient(135deg,#1a1a2e,#16213e);min-height:100vh;display:flex;align-items:center;">
+<div class="container">
+  <div class="login-card mx-auto">
+    <div class="login-header">
+      <i class="bi bi-gem fs-1 text-warning d-block mb-2"></i>
+      <h2 class="text-white fw-bold mb-0" style="letter-spacing:4px;">HERFA</h2>
+      <p class="text-warning small mb-0">Gestion Artisanale</p>
+    </div>
+    <div class="card-body p-4 bg-white">
+      {% for msg in messages %}<div class="alert alert-{{ msg.tags }}">{{ msg }}</div>{% endfor %}
+      <h5 class="fw-bold mb-3">Connexion</h5>
+      <form method="post">{% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Nom d'utilisateur</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" name="username" class="form-control" required>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Mot de passe</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+        </div>
+        {% if form.errors %}<div class="alert alert-danger py-2 small">Identifiants incorrects.</div>{% endif %}
+        <button type="submit" class="btn btn-herfa w-100 py-2 fw-bold">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

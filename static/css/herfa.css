@@ -1,0 +1,101 @@
+:root {
+  --herfa-gold: #9B6BB5;     /* violet principal du logo */
+  --herfa-dark: #1a0e2e;     /* fond très sombre violet */
+  --herfa-teal: #2d1b4e;     /* violet foncé dégradé */
+  --herfa-accent: #c49ad8;   /* mauve clair accent */
+  --herfa-light: #f5f0fa;    /* fond page très léger lavande */
+}
+
+/* Navbar */
+.navbar-herfa {
+  background: linear-gradient(135deg, #cc81df, #de94e0) !important;
+  border-bottom: 3px solid #9B6BB5 !important;
+}
+.navbar-herfa .navbar-brand {
+  color: #c49ad8 !important;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+.navbar-herfa .nav-link:hover { color: #c49ad8 !important; }
+
+/* Boutons */
+.btn-herfa {
+  background: #9B6BB5 !important;
+  color: #fff !important;
+  border: none;
+  border-radius: 8px;
+}
+.btn-herfa:hover { background: #7a4e9a !important; }
+
+/* Cards */
+.card-herfa {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(155, 107, 181, 0.12);
+  transition: transform .2s;
+}
+.card-herfa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(155, 107, 181, 0.22);
+}
+
+/* Stat cards */
+.stat-card {
+  border-left: 4px solid #9B6BB5;
+  border-radius: 10px;
+  background: #fff;
+  padding: 1.2rem;
+}
+
+/* Tableau header */
+.table-herfa thead {
+  background: linear-gradient(135deg, #7344be, #8058cb);
+  color: #c49ad8;
+}
+
+/* Titres de page */
+.page-title {
+  color: #502d91;
+  font-weight: 700;
+  border-left: 4px solid #9B6BB5;
+  padding-left: 12px;
+}
+
+/* Login page */
+.login-header {
+  background: linear-gradient(135deg, #4b248a, #4a2e7d) !important;
+}
+
+/* Badges stock */
+.badge.bg-warning { background: #c49ad8 !important; color: #1a0e2e !important; }
+
+/* Pagination active */
+.page-item.active .page-link {
+  background-color: #9B6BB5;
+  border-color: #9B6BB5;
+}
+.page-link { color: #9B6BB5; }
+.page-link:hover { color: #7a4e9a; }
+
+/* Alertes stock */
+.alert-stock {
+  background: #f0e6fa;
+  border-left: 4px solid #9B6BB5;
+  border-radius: 8px;
+}
+
+/* Texte doré → mauve */
+.text-warning { color: #9B6BB5 !important; }
+
+/* Fond page */
+body { background: #f5f0fa !important; }
+
+/* Avatar clients */
+.rounded-circle.bg-warning {
+  background: #9B6BB5 !important;
+}
+
+/* Scrollbar custom */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f5f0fa; }
+::-webkit-scrollbar-thumb { background: #9B6BB5; border-radius: 3px; }

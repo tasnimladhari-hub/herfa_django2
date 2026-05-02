@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}{{ client }} — HERFA{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="card card-herfa text-center">
+      <div class="card-body p-4">
+        <div class="rounded-circle bg-warning text-white d-inline-flex align-items-center justify-content-center fw-bold mb-3" style="width:80px;height:80px;font-size:2rem">
+          {{ client.prenom.0 }}{{ client.nom.0 }}
+        </div>
+        <h4 class="fw-bold">{{ client.prenom }} {{ client.nom }}</h4>
+        <p class="text-muted mb-1"><i class="bi bi-telephone me-2"></i>{{ client.telephone }}</p>
+        {% if client.email %}<p class="text-muted mb-1"><i class="bi bi-envelope me-2"></i>{{ client.email }}</p>{% endif %}
+        {% if client.ville %}<p class="text-muted mb-1"><i class="bi bi-geo-alt me-2"></i>{{ client.ville }}</p>{% endif %}
+        {% if client.adresse %}<p class="text-muted small">{{ client.adresse }}</p>{% endif %}
+        <div class="fs-4 fw-bold text-warning mt-2">{{ client.total_achats }} TND</div>
+        <div class="text-muted small">Total achats</div>
+        <div class="d-flex gap-2 mt-3 justify-content-center">
+          <a href="{% url 'modifier_client' client.pk %}" class="btn btn-herfa btn-sm"><i class="bi bi-pencil me-1"></i>Modifier</a>
+          <a href="{% url 'supprimer_client' client.pk %}" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash me-1"></i>Supprimer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="card card-herfa">
+      <div class="card-header bg-white fw-bold"><i class="bi bi-cart-check me-2"></i>Historique des ventes</div>
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead class="table-herfa"><tr><th>#</th><th>Date</th><th>Total</th><th>Lignes</th><th></th></tr></thead>
+          <tbody>
+            {% for v in ventes %}
+            <tr>
+              <td>#{{ v.pk }}</td>
+              <td>{{ v.date_vente|date:"d/m/Y H:i" }}</td>
+              <td class="fw-bold text-warning">{{ v.total }} TND</td>
+              <td>{{ v.lignes.count }} article(s)</td>
+              <td><a href="{% url 'detail_vente' v.pk %}" class="btn btn-sm btn-outline-secondary">Voir</a></td>
+            </tr>
+            {% empty %}<tr><td colspan="5" class="text-center text-muted py-3">Aucune vente</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
